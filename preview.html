@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=Montserrat:wght@800;900&display=swap"
       rel="stylesheet"
     />
     <script src="https://cdn.tailwindcss.com"></script>
@@ -61,6 +61,29 @@
         0%, 100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.65); }
         50% { box-shadow: 0 0 14px 3px rgba(34, 211, 238, 0.25); }
       }
+      .hero-mask-text {
+        font-family: 'Montserrat', 'Inter', system-ui, sans-serif;
+        font-weight: 900;
+        letter-spacing: -0.04em;
+        line-height: 0.88;
+        text-transform: uppercase;
+      }
+      .hero-mask-word {
+        color: transparent;
+        -webkit-text-fill-color: transparent;
+        background-image:
+          linear-gradient(180deg, rgba(224,242,254,0.24) 0%, rgba(34,211,238,0.14) 55%, rgba(14,165,233,0.22) 100%),
+          url('./public/images/hero-mask-bg.jpg');
+        background-size: 128% 220%;
+        background-repeat: no-repeat;
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-stroke: 1px rgba(186,230,253,0.22);
+        filter: brightness(1.42) contrast(1.16) saturate(1.15) drop-shadow(0 0 28px rgba(34,211,238,0.18));
+        will-change: transform, background-position;
+      }
+      .hero-mask-word-top { background-position: 50% 24%; }
+      .hero-mask-word-bottom { background-position: 50% 72%; }
       .neon-dot { animation: cyanPulse 2.6s ease-in-out infinite; }
     </style>
   </head>
@@ -94,22 +117,18 @@
     <main id="view-home" class="relative z-20">
       <section class="relative flex min-h-screen flex-col justify-center px-6 pb-28 pt-28 md:px-12 lg:px-20">
         <div class="mx-auto w-full max-w-7xl">
-          <div class="max-w-2xl">
-            <div class="mb-6">
+          <div class="max-w-4xl">
+            <div class="mb-5">
               <span class="glass-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-light text-cyan-200 hero-in">
                 Cloudflare Edge · Custom Code · Bangladesh
               </span>
             </div>
-            <h1 class="mb-7 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold leading-[1.06] tracking-tight text-white">
-              <span class="inline-block overflow-hidden pb-1"><span class="masked inline-block">Ultra-fast</span></span>
-              <span class="inline-block overflow-hidden pb-1"><span class="masked inline-block">websites,</span></span><br class="hidden sm:block" />
-              <span class="inline-block overflow-hidden pb-1"><span class="masked inline-block">engineered</span></span>
-              <span class="inline-block overflow-hidden pb-1"><span class="masked inline-block">with</span></span><br class="hidden sm:block" />
-              <span class="inline-block overflow-hidden pb-1"><span class="masked inline-block bg-clip-text text-transparent" style="background-image:linear-gradient(120deg,#f8fafc,#94a3b8)">custom</span></span>
-              <span class="inline-block overflow-hidden pb-1"><span class="masked inline-block bg-clip-text text-transparent" style="background-image:linear-gradient(120deg,#22d3ee,#3b82f6)">precision.</span></span>
+            <h1 id="hero-mask-title" aria-label="DeshiStack" class="hero-mask-text mb-7 select-none text-[clamp(4.2rem,13.5vw,10.8rem)]">
+              <span class="block overflow-hidden"><span class="masked hero-mask-word hero-mask-word-top inline-block">DESHI</span></span>
+              <span class="block overflow-hidden"><span class="masked hero-mask-word hero-mask-word-bottom inline-block">STACK</span></span>
             </h1>
-            <p class="hero-in mb-10 max-w-lg text-sm md:text-base font-light leading-relaxed text-slate-300/90">
-              DeshiStack BD builds lightweight, custom-coded websites with GSAP scroll animations, interactive 3D showcases, and Cloudflare edge hosting—so Bangladeshi F-commerce brands, small businesses, and gaming communities load instantly on mobile data.
+            <p class="hero-in mb-9 max-w-xl text-sm md:text-base font-light leading-relaxed text-slate-300/95">
+              Ultra-fast, custom-coded websites with GSAP scroll animations, interactive 3D showcases, and Cloudflare edge hosting—built for Bangladeshi F-commerce brands, small businesses, and gaming communities.
             </p>
             <div class="hero-in flex flex-col sm:flex-row gap-4">
               <button id="cta-pricing" class="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#0b0f19] hover:bg-cyan-100 transition shadow-[0_0_25px_rgba(34,211,238,0.22)]">View Launch Pricing →</button>
@@ -154,13 +173,18 @@
             </div>
           </div>
 
-          <div class="glass-card rounded-3xl p-8 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-            <div>
+          <div class="glass-card rounded-3xl p-8 md:p-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-8">
+            <div class="lg:col-span-7">
               <div class="text-[11px] uppercase tracking-[0.2em] text-cyan-300 mb-2">Live Flagship Build</div>
               <h2 class="text-3xl font-semibold text-white">Glacier Craft</h2>
               <p class="mt-2 max-w-xl text-sm font-light text-slate-300">Showcasing GSAP scroll animations, 3D model integration, live chat/support, and Cloudflare edge-hosted speed.</p>
+              <a href="https://www.glacier-craft.fun" target="_blank" rel="noreferrer" class="mt-6 inline-flex items-center rounded-full bg-[#22d3ee] px-6 py-3 text-sm font-semibold text-[#0b0f19] hover:bg-cyan-300 transition">Visit glacier-craft.fun ↗</a>
             </div>
-            <a href="https://www.glacier-craft.fun" target="_blank" rel="noreferrer" class="shrink-0 rounded-full bg-[#22d3ee] px-6 py-3 text-sm font-semibold text-[#0b0f19] hover:bg-cyan-300 transition">Visit glacier-craft.fun ↗</a>
+            <div class="lg:col-span-5">
+              <a href="https://www.glacier-craft.fun" target="_blank" rel="noreferrer" class="block overflow-hidden rounded-2xl border border-cyan-400/25 bg-[#060a14]">
+                <img src="./public/images/glacier-craft-mask.jpg" alt="Glacier Craft showcase" class="w-full h-full object-cover" />
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -440,6 +464,11 @@
         const nx = e.clientX / window.innerWidth, ny = e.clientY / window.innerHeight;
         tx = (nx * 2 - 1) * 0.85; ty = -(ny * 2 - 1) * 0.55;
         document.getElementById('coords').textContent = `${nx.toFixed(4)}, ${ny.toFixed(4)}`;
+        const tw = document.querySelector('.hero-mask-word-top');
+        const bw = document.querySelector('.hero-mask-word-bottom');
+        const pyOff = (ny - 0.5) * 14;
+        if (tw) tw.style.backgroundPosition = `${(42 + nx * 16).toFixed(1)}% ${(24 + pyOff).toFixed(1)}%`;
+        if (bw) bw.style.backgroundPosition = `${(42 + nx * 16).toFixed(1)}% ${(72 + pyOff).toFixed(1)}%`;
       }, { passive: true });
 
       let frost = false;

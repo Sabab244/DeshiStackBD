@@ -29,11 +29,20 @@ const CARD_ICONS = [Zap, Shield, Sparkles];
 export function HomePage({ onGoPricing, onSelectTier }: HomePageProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const coordRef = useRef<HTMLSpanElement | null>(null);
+  const maskTextRef = useRef<HTMLHeadingElement | null>(null);
   const [palette, setPalette] = useState<HeroPalette>('neon');
 
   const handlePointerCoords = (nx: string, ny: string) => {
     if (coordRef.current) {
       coordRef.current.textContent = `${nx}, ${ny}`;
+    }
+    if (maskTextRef.current) {
+      const px = 42 + parseFloat(nx) * 16;
+      const pyOffset = (parseFloat(ny) - 0.5) * 14;
+      const topWord = maskTextRef.current.querySelector<HTMLElement>('.hero-mask-word-top');
+      const bottomWord = maskTextRef.current.querySelector<HTMLElement>('.hero-mask-word-bottom');
+      if (topWord) topWord.style.backgroundPosition = `${px.toFixed(1)}% ${(24 + pyOffset).toFixed(1)}%`;
+      if (bottomWord) bottomWord.style.backgroundPosition = `${px.toFixed(1)}% ${(72 + pyOffset).toFixed(1)}%`;
     }
   };
 
@@ -114,55 +123,35 @@ export function HomePage({ onGoPricing, onSelectTier }: HomePageProps) {
         {/* HERO SECTION */}
         <section className="relative flex min-h-screen flex-col justify-center px-6 pb-28 pt-28 md:px-12 lg:px-20">
           <div className="mx-auto w-full max-w-7xl">
-            <div className="max-w-2xl">
-              <div className="mb-6 flex items-center gap-3 overflow-hidden">
+            <div className="max-w-4xl">
+              <div className="mb-5 flex items-center gap-3 overflow-hidden">
                 <span className="glass-pill hero-reveal-text inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-light text-cyan-200">
                   <Sparkles className="h-3.5 w-3.5 text-cyan-300" />
                   Cloudflare Edge · Custom Code · Bangladesh
                 </span>
               </div>
 
-              <h1 className="mb-7 text-4xl font-semibold leading-[1.06] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
-                <span className="inline-block overflow-hidden pb-1 align-top">
-                  <span className="masked-word inline-block">Ultra-fast</span>
-                </span>{' '}
-                <span className="inline-block overflow-hidden pb-1 align-top">
-                  <span className="masked-word inline-block">websites,</span>
-                </span>
-                <br className="hidden sm:block" />
-                <span className="inline-block overflow-hidden pb-1 align-top">
-                  <span className="masked-word inline-block">engineered</span>
-                </span>{' '}
-                <span className="inline-block overflow-hidden pb-1 align-top">
-                  <span className="masked-word inline-block">with</span>
-                </span>
-                <br className="hidden sm:block" />
-                <span className="inline-block overflow-hidden pb-1 align-top">
-                  <span
-                    className="masked-word inline-block bg-clip-text text-transparent"
-                    style={{
-                      backgroundImage: 'linear-gradient(120deg, #f8fafc, #94a3b8)',
-                    }}
-                  >
-                    custom
+              <h1
+                ref={maskTextRef}
+                aria-label="DeshiStack"
+                className="hero-mask-text hero-reveal-fade mb-7 select-none text-[clamp(4.2rem,13.5vw,10.8rem)]"
+              >
+                <span className="block overflow-hidden">
+                  <span className="masked-word hero-mask-word hero-mask-word-top inline-block">
+                    DESHI
                   </span>
-                </span>{' '}
-                <span className="inline-block overflow-hidden pb-1 align-top">
-                  <span
-                    className="masked-word inline-block bg-clip-text text-transparent"
-                    style={{
-                      backgroundImage: 'linear-gradient(120deg, #22d3ee, #3b82f6)',
-                    }}
-                  >
-                    precision.
+                </span>
+                <span className="block overflow-hidden">
+                  <span className="masked-word hero-mask-word hero-mask-word-bottom inline-block">
+                    STACK
                   </span>
                 </span>
               </h1>
 
-              <p className="hero-reveal-text mb-10 max-w-lg text-sm font-light leading-relaxed text-slate-300/90 md:text-base">
-                {BRAND.name} builds lightweight, custom-coded websites with GSAP scroll animations,
-                interactive 3D showcases, and Cloudflare edge hosting—so Bangladeshi F-commerce
-                brands, small businesses, and gaming communities load instantly on mobile data.
+              <p className="hero-reveal-text mb-9 max-w-xl text-sm font-light leading-relaxed text-slate-300/95 md:text-base">
+                Ultra-fast, custom-coded websites with GSAP scroll animations, interactive 3D
+                showcases, and Cloudflare edge hosting—built for Bangladeshi F-commerce brands,
+                small businesses, and gaming communities.
               </p>
 
               <div className="hero-reveal-text flex flex-col gap-4 sm:flex-row sm:items-center">
@@ -373,47 +362,25 @@ export function HomePage({ onGoPricing, onSelectTier }: HomePageProps) {
                 </div>
 
                 <div className="lg:col-span-5">
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-cyan-400/20 bg-gradient-to-br from-[#061224] via-[#0b0f19] to-[#021d2e] p-6">
-                    <div className="absolute -right-12 -top-12 h-44 w-44 rounded-full bg-cyan-400/25 blur-3xl" />
-                    <div className="absolute -bottom-12 -left-8 h-40 w-40 rounded-full bg-blue-600/25 blur-3xl" />
-                    <div className="relative flex h-full flex-col justify-between">
-                      <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-slate-400">
-                        <span>{BRAND.flagshipLabel}</span>
-                        <span className="inline-flex items-center gap-1.5 text-cyan-300">
-                          <span className="h-1.5 w-1.5 rounded-full bg-cyan-300" />
-                          Live
-                        </span>
-                      </div>
-                      <div>
-                        <p className="text-xs font-light uppercase tracking-[0.18em] text-cyan-300/80">
-                          Gaming · 3D · Edge Hosted
-                        </p>
-                        <p className="mt-2 text-2xl font-semibold tracking-tight text-white">
-                          Custom Code. Zero Template Bloat.
-                        </p>
-                      </div>
-                      <div className="grid grid-cols-3 gap-3 border-t border-white/10 pt-4 text-center">
-                        <div>
-                          <div className="text-sm font-semibold text-white">GSAP</div>
-                          <div className="text-[10px] uppercase tracking-wider text-slate-400">
-                            Scroll FX
-                          </div>
-                        </div>
-                        <div>
-                          <div className="text-sm font-semibold text-cyan-300">3D</div>
-                          <div className="text-[10px] uppercase tracking-wider text-slate-400">
-                            WebGL
-                          </div>
-                        </div>
-                        <div>
-                          <div className="text-sm font-semibold text-white">CF</div>
-                          <div className="text-[10px] uppercase tracking-wider text-slate-400">
-                            Edge CDN
-                          </div>
-                        </div>
-                      </div>
+                  <a
+                    href={BRAND.flagshipUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group relative block aspect-[16/10] overflow-hidden rounded-2xl border border-cyan-400/25 bg-[#060a14] shadow-[0_20px_50px_rgba(0,0,0,0.45)]"
+                  >
+                    <img
+                      src="/images/glacier-craft-mask.jpg"
+                      alt="Glacier Craft live masked hero typography showcase"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-[#0b0f19]/90 via-[#0b0f19]/40 to-transparent px-4 pb-3 pt-10 text-[11px] uppercase tracking-[0.18em]">
+                      <span className="text-slate-200">{BRAND.flagshipLabel}</span>
+                      <span className="inline-flex items-center gap-1.5 text-cyan-300">
+                        <span className="h-1.5 w-1.5 rounded-full bg-cyan-300" />
+                        Live
+                      </span>
                     </div>
-                  </div>
+                  </a>
                 </div>
               </div>
             </div>
